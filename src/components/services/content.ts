@@ -23,7 +23,7 @@ export const RIGHT = (inner: string) =>
 
 export const content: Record<string, Content> = {
   "generative-ai": {
-    h1: "Generative AI development for product teams",
+    h1: "AI app development with generative AI",
     lead:
       "Our team in India adds generative AI to your product or builds new ones around it: assistants, retrieval over your own data, and the checks that keep outputs useful.",
     hero: {
@@ -251,9 +251,9 @@ export const content: Record<string, Content> = {
   },
 
   "web-development": {
-    h1: "Web app development for companies",
+    h1: "Website and web app development",
     lead:
-      "Our team in India builds web apps and SaaS products, marketing sites, APIs and online stores, and we maintain and upgrade existing PHP applications. You see working software in weekly demos.",
+      "Our team in Chandigarh, India builds websites, web apps and SaaS products, marketing sites, APIs and online stores, and we maintain and upgrade existing PHP applications. You see working software in weekly demos.",
     hero: {
       html: deploy,
       label: "A deploy log for a web store: checkout, install, test, build and deploy all passed",

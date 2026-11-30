@@ -63,16 +63,10 @@ export default function HeroAudit() {
     tl.to(band, { autoAlpha: 0, duration: 0.25 }, ">-0.05");
     tl.call(() => { if (sel >= 0) rows[sel].classList.add("is-sel"); }, undefined, "<");
 
-    // start when the kit's entrance is through (motion.js marks the hero is-entered), at the latest after 2.4 s (the kit's own safety time)
-    let started = false;
-    const go = () => { if (!started) { started = true; tl.play(); } };
-    const mo = new MutationObserver(() => hero.classList.contains("is-entered") && go());
-    if (hero.classList.contains("is-entered")) go();
-    else mo.observe(hero, { attributes: true, attributeFilter: ["class"] });
-    const late = setTimeout(go, 2400);
+    // start once HeroDeal has landed the window (300ms + 500ms); the hero's words no longer enter, so nothing else to wait for
+    const late = setTimeout(() => tl.play(), 900);
 
     return () => {
-      mo.disconnect();
       clearTimeout(late);
       tl.kill();
       band.remove();

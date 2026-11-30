@@ -1,0 +1,382 @@
+/* The blog index (page.tsx): the kit's tokens only. Every rule starts at .blog so it outranks the kit's own .card rules. */
+
+.blog .head {
+  max-width: 720px;
+  margin: var(--s-7) 0 var(--s-8);
+}
+.blog .eyebrow {
+  margin-bottom: var(--s-3);
+  font-size: var(--t-small);
+  font-weight: 500;
+  color: var(--accent);
+}
+.blog .head h1 {
+  margin-bottom: var(--s-4);
+  font-size: var(--t-h2);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+/* a card is one link: the title's link covers it, so the whole card is the tap target */
+.blog .card {
+  position: relative;
+  gap: var(--s-3);
+  background: var(--bg);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.blog .card :is(h2, h3) > a {
+  color: inherit;
+  text-decoration: none;
+}
+.blog .card :is(h2, h3) > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.blog .card p:not(.meta) {
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.blog .card:has(:is(h2, h3) > a:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.blog .card :is(h2, h3) > a:focus-visible {
+  outline: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .blog .card:has(:is(h2, h3) > a):hover {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-card);
+  }
+  .blog .card:has(:is(h2, h3) > a):hover :is(h2, h3) {
+    color: var(--accent);
+  }
+}
+
+.blog .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+.blog .tag {
+  padding: 2px var(--s-3);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--accent) 10%, transparent);
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* the newest post: the text beside its picture from a tablet up, the picture first on a phone */
+.blog .featured {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.blog .featuredText {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--s-4);
+  padding: var(--s-7);
+}
+.blog .featuredCover {
+  order: -1;
+}
+@media (min-width: 900px) {
+  .blog .featured {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .blog .featuredCover {
+    order: 0;
+    aspect-ratio: auto;
+    min-height: 360px;
+  }
+}
+.blog .featured h2 {
+  max-width: 32ch;
+  font-size: clamp(28px, 1.6vw + 18px, 40px);
+  line-height: 1.15;
+  text-wrap: balance;
+  transition: color 150ms ease;
+}
+.blog .featuredText > p:not(.meta) {
+  max-width: 60ch;
+  font-size: var(--t-lead);
+  line-height: 1.5;
+}
+.blog .more {
+  margin-top: var(--s-2);
+  font-weight: 500;
+  color: var(--accent);
+}
+.blog .more::after {
+  content: " \2192";
+}
+@media (max-width: 640px) {
+  .blog .featuredText {
+    padding: var(--s-5);
+  }
+}
+
+/* every other post */
+.blog .sub {
+  margin: var(--s-9) 0 var(--s-5);
+  font-size: var(--t-h3);
+}
+.blog .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.blog .grid h3 {
+  transition: color 150ms ease;
+}
+.blog .grid p:not(.meta) {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+/* ---- one post ([slug]/page.tsx) ---- */
+.blog .back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: var(--s-5);
+  font-size: var(--t-small);
+  color: var(--muted);
+  text-decoration: none;
+}
+.blog .back::before {
+  content: "\2190\00a0";
+}
+.blog .back:hover {
+  color: var(--ink);
+}
+.blog .back + .head {
+  margin-top: var(--s-4);
+}
+.blog .head > .meta {
+  margin-bottom: var(--s-4);
+}
+
+/* the text in one readable column; the "On this page" list beside it from a laptop up */
+.blog .layout {
+  display: grid;
+  grid-template-columns: minmax(0, 68ch);
+  gap: var(--s-9);
+}
+@media (min-width: 1024px) {
+  .blog .layout {
+    grid-template-columns: minmax(0, 68ch) 260px;
+    justify-content: space-between;
+  }
+}
+.blog .body {
+  font-size: var(--t-lead);
+  line-height: 1.7;
+}
+.blog .body > * + *,
+.blog .body > * > * + *,
+.blog .body section > div > * + * {
+  margin-top: var(--s-4);
+}
+.blog .body section {
+  margin-top: var(--s-8);
+}
+.blog .body h2 {
+  font-size: var(--t-h3);
+  line-height: 1.2;
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--nav-h, 64px) + var(--s-5));
+}
+.blog .body h3 {
+  margin-top: var(--s-6);
+  font-size: var(--t-card);
+  line-height: 1.3;
+}
+.blog .body :is(ul, ol) {
+  padding-left: 1.25em;
+}
+.blog .body li + li {
+  margin-top: var(--s-2);
+}
+.blog .body strong {
+  font-weight: 600;
+}
+.blog .body img {
+  max-width: 100%;
+  height: auto;
+}
+.blog .body :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: var(--r-sm);
+  background: var(--surface);
+  font-size: 0.9em;
+}
+.blog .body pre {
+  overflow-x: auto;
+  padding: var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  font-size: var(--t-small);
+  line-height: 1.6;
+}
+.blog .body blockquote {
+  padding: var(--s-2) var(--s-5);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+
+.blog .toc {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .blog .toc {
+    display: block;
+  }
+  .blog .toc nav {
+    position: sticky;
+    top: calc(var(--nav-h, 64px) + var(--s-6));
+  }
+}
+.blog .tocLabel {
+  margin-bottom: var(--s-3);
+  font-size: var(--t-small);
+  font-weight: 500;
+}
+.blog .toc a {
+  display: block;
+  padding: var(--s-2) 0;
+  font-size: var(--t-small);
+  line-height: 1.4;
+  color: var(--muted);
+  text-decoration: none;
+}
+.blog .toc a:hover {
+  color: var(--accent);
+}
+
+/* after the post: questions, then more guides */
+.blog.after {
+  padding-top: 0;
+}
+.blog .ask {
+  gap: var(--s-4);
+  padding: var(--s-7);
+  background: var(--surface);
+}
+.blog .ask h2 {
+  font-size: var(--t-h3);
+}
+.blog .related {
+  font-size: var(--t-small);
+  color: var(--muted);
+}
+.blog .related a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+@media (max-width: 640px) {
+  .blog .ask {
+    padding: var(--s-5);
+  }
+}
+
+/* ---- pictures ---- */
+.blog .cover {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface);
+}
+.blog .cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* a post without a picture: a flat tile with its category */
+.blog .coverEmpty {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: color-mix(in oklab, var(--accent) 8%, var(--bg));
+  color: var(--accent);
+  font-size: var(--t-h3);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .blog .card:has(:is(h2, h3) > a):hover .cover img {
+    transform: scale(1.03);
+  }
+}
+/* a card with a picture: the picture runs to the card's edges, the text keeps the card's padding */
+.blog .media {
+  padding: 0;
+  overflow: hidden;
+  gap: 0;
+}
+.blog .cardText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--card-pad);
+}
+/* the kit's card title (.card > h3), for a title inside the card's text block */
+.blog .cardText h3 {
+  font-family: var(--font-text);
+  font-weight: 500;
+  font-size: var(--t-card);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+/* a section of cards elsewhere (the service pages): heading, cards, link, spaced on the kit's flex wrap */
+.blog .stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-6);
+}
+/* the post page's cover, under the headline */
+.blog .postCover {
+  max-width: 880px;
+  aspect-ratio: 16 / 9;
+  margin-bottom: var(--s-8);
+  border-radius: var(--r-lg);
+}
+/* a small square picture beside a title (the home page's "From the blog") */
+.blog .thumb {
+  flex: none;
+  width: 72px;
+  aspect-ratio: 1;
+  border-radius: var(--r-md);
+}
+.blog .thumb .coverEmpty {
+  font-size: var(--t-small);
+}
+.blog .thumbRow {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  color: inherit;
+  text-decoration: none;
+}
+.blog .thumbRow:hover :global(.rows__name) {
+  color: var(--accent);
+}

@@ -1,0 +1,201 @@
+date	category	slug	keyword	us_volume	difficulty	angle
+2026-12-07	ai	what-is-an-llm	what is an llm			A plain explanation of large language models for founders and product people: what they are, what they do well, where they fail
+2026-12-09	mobile	native-vs-cross-platform-app-development	native app development			Native, Flutter and React Native compared by team, budget, timeline, performance and device features
+2026-12-11	web	what-is-a-web-app	what is web app	2400	25	What a web app is, how it differs from a website and a mobile app, with everyday examples
+2026-12-14	cost-guides	how-much-does-it-cost-to-make-an-app	how much does it cost to make an app	1000	28	What decides app cost: features, platforms, design, backend, integrations, team location; how to get an estimate
+2026-12-16	ai	open-source-llm-vs-api-models	open source llm	3600	26	Open-weight models you host versus hosted model APIs, for a product team: control, cost shape, privacy, effort
+2026-12-18	mobile	flutter-vs-react-native	flutter vs react native			An even-handed comparison: language, UI approach, ecosystem, hiring, and which suits which project
+2026-12-21	web	web-app-vs-website	web app vs website			Where the line falls between a website and a web app, and why it changes the build
+2026-12-23	cost-guides	mobile-app-development-cost-breakdown	mobile app development cost	1600	26	Where an app budget goes, phase by phase, and which choices move it most
+2026-12-25	ai	how-to-choose-an-llm-for-your-app	best llm	1900	5	How to pick a model for a feature: define the task, build a small test set, compare quality, speed and cost, revisit later
+2026-12-28	mobile	react-native-with-expo	react native with expo	2400	8	What Expo gives a React Native project: tooling, EAS builds, updates, config plugins, and its limits
+2026-12-30	web	what-is-a-progressive-web-app	progressive web apps	18100	4	PWAs explained: service workers, install, offline, notifications, and browser support
+2027-01-01	cost-guides	app-development-rates-hourly-vs-fixed	app development rates	1600	5	Hourly, fixed-price and retainer pricing for app work: what each means for risk and change
+2027-01-04	ai	llm-benchmarks-explained	llm benchmarks	5400	35	What public benchmarks measure, why they rarely predict your use case, and how to build your own small eval
+2027-01-06	mobile	expo-vs-bare-react-native	expo vs react native cli			When to stay in Expo's managed workflow and when a project needs custom native code
+2027-01-08	web	what-is-saas	saas definition	40500	0	Software as a service explained: how it is delivered, billed and run, with what that means for builders
+2027-01-11	ai	what-is-rag-in-ai	rag llm	2400	19	Retrieval-augmented generation explained: retrieve, then generate; when it helps and what it cannot fix
+2027-01-13	mobile	react-native-performance-tips	react native performance			Finding and fixing slow screens: lists, re-renders, images, animations, the new architecture
+2027-01-15	cost-guides	app-maintenance-cost	app maintenance cost			What ongoing app costs cover: hosting, store accounts, OS updates, fixes, monitoring, support
+2027-01-18	web	saas-examples-by-type	saas examples	3600	17	SaaS examples grouped by type (horizontal, vertical, B2B, B2C) and what each type needs technically
+2027-01-20	ai	rag-vs-fine-tuning	rag vs fine tuning			When retrieval is the answer, when fine-tuning is, and when a better prompt is enough
+2027-01-22	mobile	react-native-form-validation	react native validation	4400	26	Building forms with validation in React Native: controlled inputs, a form library, schema validation, errors
+2027-01-25	web	build-your-first-b2b-saas-product	b2b saas	6600	25	Building a first B2B SaaS: accounts and teams, roles, billing, onboarding, admin, what can wait
+2027-01-27	cost-guides	app-store-and-google-play-fees	app store fees			The fees Apple and Google charge developers: accounts, commission on sales, programs; where to check current rates
+2027-01-29	ai	build-a-rag-chatbot-over-company-documents	rag chatbot			Step by step: collect documents, clean, chunk, embed, store, retrieve, answer with sources, test
+2027-02-01	mobile	react-native-textinput-guide	react native textinput example	2900	4	TextInput in practice: multiline text areas, keyboard types, secure entry, focus handling, with code
+2027-02-03	web	multi-tenant-saas-architecture	multi tenant saas			Tenancy models for SaaS: shared database, schema per tenant, database per tenant; isolation and cost
+2027-02-05	ai	chunking-strategies-for-rag	rag chunking			Fixed size, by heading, by sentence, with overlap; how chunk choice changes answer quality and how to test it
+2027-02-08	mobile	react-native-dropdown-options	react native dropdown	9900	28	Ways to build a dropdown or select in React Native: native pickers, libraries, a custom sheet; trade-offs
+2027-02-10	cost-guides	how-much-does-it-cost-to-build-a-website	how much does it cost to build a website			What decides website cost: pages, design, CMS, integrations, content, upkeep; ways to get a fair quote
+2027-02-12	web	saas-billing-and-subscriptions	saas billing			Plans, trials, upgrades, proration, invoices, taxes, dunning: the billing parts a SaaS needs
+2027-02-15	ai	vector-databases-explained	vector database			What a vector database does, when Postgres with pgvector is enough, and what to compare between options
+2027-02-17	mobile	react-native-keyboard-handling	react native keyboard	2900	29	Keeping inputs visible above the keyboard on iOS and Android, dismissing it, and keyboard types
+2027-02-19	cost-guides	website-design-cost-factors	website design cost	1300	27	What design work on a website involves and what changes its cost
+2027-02-22	web	saas-user-onboarding	saas onboarding			Onboarding new SaaS users: signup friction, first value, empty states, emails
+2027-02-24	ai	embeddings-explained	embeddings			Embeddings for engineers new to ML: what the numbers mean, similarity search, choosing and updating embedding models
+2027-02-26	mobile	react-native-otp-login	otp react native	2400	1	Building phone OTP login: the input UI, SMS autofill on both platforms, backend checks, rate limits
+2027-03-01	cost-guides	wordpress-website-cost	wordpress website cost	1000	8	Costs in a WordPress site: theme or custom, plugins, hosting, upkeep, security
+2027-03-03	web	nextjs-for-business-websites	next.js			When Next.js suits a company site or web app, and what it means for hosting and SEO
+2027-03-05	ai	evaluating-a-rag-system	rag evaluation			How to test retrieval and answers separately, build a question set, and catch regressions before users do
+2027-03-08	mobile	skeleton-loading-in-react-native	skeleton loading react native	2400	2	Skeleton screens in React Native: when to use them, building one, and keeping it matched to real layout
+2027-03-10	ai	reduce-llm-hallucinations	llm hallucination			Practical ways to cut made-up answers: grounding, citations, refusing when unsure, constrained outputs, review
+2027-03-12	mobile	when-to-choose-flutter	flutter app development			When Flutter is a good choice for an app, when it is not, and what a Flutter project needs
+2027-03-15	web	react-vs-nextjs	react vs next.js			React is a library, Next.js a framework on it: what Next adds and when plain React is enough
+2027-03-17	cost-guides	website-hosting-cost	how much does hosting a website cost	1000	15	Hosting cost drivers: type of hosting, traffic, storage, backups, managed services
+2027-03-19	ai	what-is-an-ai-agent	what is an agent in ai	1900	11	An AI agent defined plainly: a model that plans, calls tools and acts in a loop; how it differs from a chatbot
+2027-03-22	mobile	flutter-state-management	flutter state management			setState, Provider, Riverpod, Bloc and others: what each is for and how to choose for your app size
+2027-03-24	web	ssr-vs-ssg-vs-csr	server side rendering			Server rendering, static generation and client rendering compared for speed, SEO and cost
+2027-03-26	cost-guides	saas-development-cost	saas development cost			What a SaaS build costs to make and run: core features, billing, tenancy, infrastructure, support
+2027-03-29	ai	ai-agents-vs-agentic-ai	ai agents vs agentic ai	1600	20	The difference between the two terms and why it matters when scoping a project
+2027-03-31	mobile	flutter-vs-native-performance	flutter performance			How Flutter renders, where it matches native, where it does not, and how to profile
+2027-04-02	web	headless-cms-options	headless cms			What a headless CMS is, how to choose one, and when a traditional CMS is simpler
+2027-04-05	cost-guides	ai-chatbot-development-cost	ai chatbot development cost			Chatbot cost drivers: scope, content sources, model usage, integrations, testing, upkeep
+2027-04-07	ai	ai-agent-examples-for-business	ai agent examples	1600	22	Realistic agent use cases by department, each with what the agent does, which tools it calls, and where a person checks
+2027-04-09	mobile	kotlin-multiplatform-vs-flutter	kotlin multiplatform			Sharing logic with Kotlin Multiplatform versus sharing UI with Flutter; who each suits
+2027-04-12	web	wordpress-vs-custom-website	wordpress vs custom website			WordPress or a custom-built site: editing, plugins, upkeep, performance, and what fits whom
+2027-04-14	ai	types-of-ai-agents	types of ai agent	590	11	The classic agent types from AI textbooks mapped to what teams build today with LLMs
+2027-04-16	mobile	android-app-development-how-to-start	android app development how to	1900	5	Starting an Android app: Kotlin, Jetpack Compose, Android Studio, the build and release basics
+2027-04-19	cost-guides	estimate-llm-api-costs	llm api cost			Estimating model API spend from your own traffic: tokens per request, requests per day, caching, model choice
+2027-04-21	web	website-builders-vs-custom-development	wix vs custom website			Wix, Squarespace and similar builders versus custom development: when each is the right call
+2027-04-23	ai	ai-agent-architecture	ai agent architecture	720	23	The parts of an agent system: model, tools, memory, planner, guardrails, logs; how they fit together
+2027-04-26	mobile	android-app-development-process	android app development	1900	4	The stages of building an Android app from idea to Play Store, and what happens in each
+2027-04-28	web	core-web-vitals-explained	core web vitals			LCP, INP and CLS explained, how they are measured, and fixes that move them
+2027-04-30	cost-guides	rag-system-cost	rag cost			Costs in a RAG system: ingestion, embeddings, storage, retrieval, model calls, evaluation, upkeep
+2027-05-03	ai	ai-agent-frameworks-compared	ai agent frameworks	1000	9	How to compare agent frameworks and SDKs, and when plain code with a model API is simpler
+2027-05-05	mobile	ios-app-development-what-you-need	develop ios apps	1600	22	What iOS development requires: a Mac, Xcode, Swift, a developer account, devices, review
+2027-05-07	web	website-speed-optimization	website speed optimization			A practical order of work for a faster site: images, fonts, scripts, caching, server time
+2027-05-10	ai	ai-agent-workflows-vs-agents	ai agent workflow	480	6	Why a fixed workflow with one model call often beats an autonomous agent, and how to decide
+2027-05-12	mobile	swiftui-vs-uikit	swiftui vs uikit			SwiftUI and UIKit compared for a new app or an existing one, and mixing the two
+2027-05-14	cost-guides	ai-agent-development-cost	ai agent development cost			What drives agent project cost: tools, permissions, testing, human review, monitoring
+2027-05-17	web	technical-seo-for-developers	technical seo			Technical SEO for developers: crawlability, rendering, canonicals, sitemaps, structured data, redirects
+2027-05-19	ai	ai-agent-security-risks	ai agent security	590	22	Risks when agents can act: prompt injection, over-broad permissions, data leaks; controls that reduce them
+2027-05-21	mobile	app-store-rejection-reasons	app store review guidelines			Common reasons apps are rejected in App Store review and how to avoid them
+2027-05-24	cost-guides	mvp-development-cost	mvp development cost			What an MVP budget should cover and how to keep it small without making it useless
+2027-05-26	web	web-accessibility-wcag-basics	web accessibility			WCAG basics for teams: semantics, keyboard use, contrast, forms, testing with tools and people
+2027-05-28	ai	ai-agents-for-customer-service	ai agents for customer service	720	28	What a support agent can handle, handing over to people, measuring quality, and rolling out in stages
+2027-05-31	mobile	google-play-app-rejection	google play policy			Why Play Store submissions get rejected or suspended, and how to prepare
+2027-06-02	cost-guides	fixed-price-vs-time-and-materials	fixed price vs time and materials			The two main contract models for software work, risks on each side, and hybrids
+2027-06-04	web	website-security-basics	website security			Baseline protections for a site: HTTPS, headers, updates, auth, backups, monitoring
+2027-06-07	ai	ai-sales-agent	ai sales agent	1300	8	What an AI sales assistant can do (research, drafting, follow-ups) and what should stay with people
+2027-06-09	mobile	publish-an-app-to-the-app-store	how to publish an app on app store			Releasing an iOS app step by step: account, certificates, App Store Connect, metadata, TestFlight, review
+2027-06-11	ai	ai-voice-agents-explained	ai voice agent	40500	31	How voice agents work: speech to text, the model, text to speech, latency, interruptions, phone systems
+2027-06-14	mobile	publish-an-app-on-google-play	how to publish an app on google play			Releasing an Android app: Play Console, signing, testing tracks, store listing, staged rollout
+2027-06-16	web	web-app-authentication	web app authentication			Sessions or tokens, password rules, social login, passkeys, MFA, and auth providers
+2027-06-18	cost-guides	hidden-costs-of-app-development	hidden costs of app development			Costs teams forget: store accounts, third-party services, QA devices, legal pages, support, updates
+2027-06-21	ai	no-code-ai-agent-builder-vs-custom	no code ai agent builder	5400	20	When a no-code builder is enough and the signs you need a custom build
+2027-06-23	mobile	app-store-optimization-basics	app store optimization			ASO basics: names, keywords, screenshots, ratings, and how to test listing changes
+2027-06-25	web	rest-vs-graphql	rest vs graphql			REST and GraphQL compared for a product API, with when each fits
+2027-06-28	cost-guides	cost-of-rewriting-a-legacy-app	legacy app rewrite cost			What decides the cost of rebuilding old software, and cheaper alternatives to a full rewrite
+2027-06-30	ai	n8n-ai-agent-workflows	n8n ai agent	1600	25	Using n8n for AI workflows: what it does well, where it gets hard, and how to keep it maintainable
+2027-07-02	mobile	mobile-app-development-process	mobile app development			The full process for a mobile app: discovery, design, build, test, release, and after launch
+2027-07-05	web	webhooks-explained	webhooks			What webhooks are, receiving them reliably: signatures, retries, idempotency, queues
+2027-07-07	cost-guides	ecommerce-website-cost	ecommerce website cost			Online store cost drivers: platform, catalogue size, design, payments, integrations, upkeep
+2027-07-09	ai	run-llms-locally	local ai agent	480	6	Running models on your own machines: when it makes sense, hardware questions, tools, trade-offs
+2027-07-12	mobile	what-to-include-in-an-app-mvp	mvp app			Choosing what goes in a first version: one core job, the minimum around it, what to leave out
+2027-07-14	web	postgres-vs-mongodb	postgres vs mongodb			Relational versus document databases for a web app, and how to decide from your data
+2027-07-16	ai	add-an-ai-chatbot-to-your-website	ai chatbot for website	880	26	How to add a chatbot to a website that answers from your own content, with handover and privacy notes
+2027-07-19	mobile	low-code-app-development-platforms	low code app development platform	2400	28	When low-code app builders work, their limits, and how to move off one later
+2027-07-21	cost-guides	flutter-vs-native-app-cost	flutter app development cost			How one codebase changes the cost of an app compared with two native apps, and where savings shrink
+2027-07-23	web	web-app-hosting-options	web app hosting			Hosting choices: platforms, VPS, containers, serverless; what each costs in effort
+2027-07-26	ai	ai-chatbot-for-customer-service	ai chatbot for customer service	1600	26	Planning a support chatbot: scope, sources, tone, escalation, measuring answers, and keeping it current
+2027-07-28	mobile	tools-for-mobile-app-development	tools for mobile app development	8100	15	The tools a mobile team uses: IDEs, design, backend, testing, CI, crash reporting, analytics
+2027-07-30	web	vercel-vs-vps-hosting	vercel vs vps			A managed platform or your own server for a Next.js app: control, limits, cost shape, effort
+2027-08-02	cost-guides	hire-app-developers-in-india	hire app developers in india			What to check when hiring developers in India: models, communication, time zones, contracts, IP
+2027-08-04	ai	how-to-build-an-ai-chatbot	how to make ai chatbot	590	29	A build walkthrough: pick the job, gather content, choose a model, build retrieval, add a UI, test, launch
+2027-08-06	mobile	pwa-vs-native-app	pwa vs native app			Progressive web app or store app: features, install, notifications, iOS limits, cost of each
+2027-08-09	web	docker-for-small-teams	docker			What Docker gives a small team, where it adds work, and a simple setup
+2027-08-11	ai	ai-chatbot-for-business-use-cases	ai chatbot for business	1600	23	Business chatbot uses that work and ones that disappoint, with how to judge each
+2027-08-13	mobile	push-notifications-done-right	push notifications			Push notifications that people keep on: permission timing, relevance, frequency, FCM and APNs basics
+2027-08-16	cost-guides	outsourcing-software-development-to-india	outsourcing software development to india			Outsourcing to India: how engagements work, real cost factors beyond rates, and risks to manage
+2027-08-18	web	ci-cd-for-small-teams	ci cd pipeline			A simple CI/CD pipeline for a small team: tests, previews, deploys, rollbacks
+2027-08-20	ai	whatsapp-ai-chatbot-for-business	whatsapp ai chatbot	590	5	Building a WhatsApp assistant: the Business Platform, templates and sessions, handover, opt-in rules
+2027-08-23	mobile	offline-first-mobile-apps	offline first app			Designing apps that work without a connection: local storage, sync, conflicts
+2027-08-25	cost-guides	dedicated-development-team-cost-model	dedicated development team			How the dedicated team model is priced, what is included, and when it beats project pricing
+2027-08-27	web	monitoring-and-logging-web-apps	application monitoring			What to monitor in a web app, logs worth keeping, alerts that matter
+2027-08-30	ai	medical-ai-chatbot-considerations	medical ai chatbot	720	6	What to plan for in a health chatbot: scope limits, safety wording, privacy law, clinician review
+2027-09-01	mobile	in-app-purchases-and-subscriptions	in app purchases			In-app purchases and subscriptions: store rules, receipts, server checks, restores, refunds
+2027-09-03	cost-guides	how-to-budget-a-software-project	software project budget			Setting a software budget: ranges, contingency, phases, and deciding what to cut
+2027-09-06	web	web-application-firewall-basics	web application firewall			What a WAF blocks, managed versus self-run options, and what it does not replace
+2027-09-08	ai	conversational-ai-vs-rule-based-chatbots	conversational ai			Scripted bots versus model-driven assistants, and hybrids that use both
+2027-09-10	mobile	mobile-app-authentication-options	mobile app authentication			Login options for apps: email, phone OTP, social sign-in, passkeys, biometrics; tokens and sessions
+2027-09-13	ai	prompt-engineering-for-production-apps	prompt engineering			Prompts as code: versioning, test sets, system prompts, examples, and changing models safely
+2027-09-15	mobile	mobile-app-security-checklist	mobile app security			A security checklist for app teams: storage, network, auth, secrets, dependencies, testing
+2027-09-17	web	migrate-a-php-app-to-a-modern-stack	php migration			Moving an older PHP app forward: upgrade in place, Laravel, or a new stack; migrating in steps
+2027-09-20	cost-guides	how-to-estimate-a-software-project	software estimation			How estimates are made, why they slip, and how to get estimates you can plan with
+2027-09-22	ai	structured-output-from-llms	llm json output			Getting reliable JSON from models: schemas, validation, retries, and when to use tool calls instead
+2027-09-24	mobile	mobile-app-testing-strategy	mobile app testing			What to test and how: unit, widget or component, end-to-end, devices, beta testing
+2027-09-27	web	legacy-application-modernization	legacy application modernization			Approaches to modernising old software: rehost, refactor, rebuild, replace; how to choose
+2027-09-29	cost-guides	app-redesign-cost	app redesign cost			What drives the cost of redesigning an app and how to stage a redesign
+2027-10-01	ai	llm-function-calling-explained	function calling			How tool use works, designing tool definitions, and handling errors and loops
+2027-10-04	mobile	crash-reporting-and-app-analytics	crash reporting			Setting up crash reporting and product analytics, and what to watch after release
+2027-10-06	web	shopify-vs-custom-ecommerce	shopify vs custom ecommerce			Shopify or a custom store: catalogue, checkout, integrations, ownership, upkeep
+2027-10-08	cost-guides	cloud-hosting-cost-for-startups	cloud hosting cost			What drives cloud bills for a young product and simple ways to keep them in check
+2027-10-11	ai	how-llm-token-pricing-works	llm token			Tokens explained and how to estimate the running cost of an AI feature from your own traffic numbers
+2027-10-13	mobile	improve-app-startup-time	app startup time			Measuring and cutting app launch time on Android and iOS
+2027-10-15	web	online-store-launch-checklist	ecommerce website checklist			What an online store needs before launch: products, payments, tax, shipping, legal pages, testing
+2027-10-18	ai	caching-llm-responses	llm cache			Exact caching, semantic caching and provider prompt caching: when each saves time and money
+2027-10-20	mobile	deep-links-explained	deep linking			Deep links, universal links and app links: how they work and setting them up
+2027-10-22	cost-guides	firebase-cost	firebase pricing			How Firebase charges, which features drive the bill, and how to estimate yours
+2027-10-25	web	landing-page-that-converts	landing page design			Landing page structure that works: one offer, one action, proof, objections, speed
+2027-10-27	ai	streaming-llm-responses-in-web-apps	llm streaming			Why streaming matters for perceived speed and how to stream to a browser with server-sent events
+2027-10-29	mobile	mobile-app-accessibility	mobile app accessibility			Making apps usable with screen readers, large text, contrast and touch targets on both platforms
+2027-11-01	web	website-redesign-checklist	website redesign			Planning a redesign without losing traffic: inventory, redirects, content, tracking, launch checks
+2027-11-03	cost-guides	cost-of-adding-payments-to-an-app	payment gateway charges			Costs in adding payments: gateway fees, setup work, compliance, refunds, reconciliation
+2027-11-05	ai	guardrails-for-llm-apps	llm guardrails			Input and output checks, topic limits, PII filters, moderation, and keeping guardrails from blocking real users
+2027-11-08	mobile	dark-mode-in-mobile-apps	dark mode app			Supporting dark mode properly: color tokens, images, testing, user choice
+2027-11-10	web	website-maintenance	website maintenance			What site maintenance covers: updates, backups, security, content, performance checks
+2027-11-12	ai	prompt-injection-explained	prompt injection			What prompt injection is, direct and indirect, and design choices that limit the damage
+2027-11-15	mobile	mobile-app-onboarding	app onboarding			Onboarding that gets people to the core action fast: what to ask for and when
+2027-11-17	cost-guides	app-security-testing-cost	mobile app security testing cost			What app security testing involves, automated versus manual, and what changes the price
+2027-11-19	web	cookie-consent-and-analytics	cookie consent			Consent banners and analytics: what the law asks in the EU, UK and India, and loading tags after consent
+2027-11-22	ai	how-to-test-ai-features	llm evaluation			Testing features whose output varies: eval sets, graders, human review, tracking scores across releases
+2027-11-24	mobile	mobile-app-backend-options	mobile app backend			Backend choices for an app: a backend-as-a-service, a custom API, or both; what decides it
+2027-11-26	cost-guides	website-maintenance-cost	website maintenance cost			What maintenance plans include and what changes their cost
+2027-11-29	web	ga4-setup-for-a-business-website	ga4 setup			Setting up Google Analytics 4 for a business site: property, stream, key events, consent, Search Console link
+2027-12-01	ai	add-ai-to-an-existing-app	ai integration			Where to start when adding AI to a product you already run: pick one job, measure, ship small
+2027-12-03	mobile	firebase-pros-and-cons	firebase			What Firebase does well for apps, where teams outgrow it, and how to keep a way out
+2027-12-06	cost-guides	web-app-development-cost	web app development cost			What decides a web app's cost: users and roles, workflows, integrations, data, scale
+2027-12-08	web	web-app-internationalization	internationalization			Making a web app ready for other languages and regions: strings, dates, numbers, RTL
+2027-12-10	ai	ai-document-processing	ai document processing			Extracting data from PDFs, scans and forms with models: OCR, layout, validation, human review queues
+2027-12-13	mobile	maps-and-location-in-apps	location based app			Adding maps and location: permissions, background location rules, map SDKs, battery use
+2027-12-15	ai	ai-invoice-processing	ai invoice processing			Reading invoices with AI: fields to extract, matching to orders, exceptions, and audit trails
+2027-12-17	mobile	payments-in-mobile-apps	payment gateway integration			Taking payments in an app: when store billing applies, gateways like Razorpay and Stripe, checks
+2027-12-20	web	file-uploads-and-image-handling	file upload			Handling uploads safely: limits, type checks, storage, resizing images, serving them
+2027-12-22	cost-guides	marketplace-app-development-cost	marketplace app development cost			Cost drivers for a two-sided marketplace: two user types, payments and payouts, trust, search
+2027-12-24	ai	ai-search-for-websites	semantic search			Semantic and hybrid search for a site or app: how it differs from keyword search and how to roll it out
+2027-12-27	mobile	force-update-mobile-app	force update app			Making users update: minimum versions, soft and hard prompts, and store review rules
+2027-12-29	web	real-time-features-websockets	websockets			Real-time features: WebSockets, server-sent events and polling compared, scaling notes
+2027-12-31	cost-guides	food-delivery-app-development-cost	food delivery app development cost			Cost drivers for a delivery app: customer, restaurant and rider apps, maps, payments, dispatch
+2028-01-03	ai	ai-recommendations-in-apps	recommendation system			Recommendations from simple rules to embeddings and models; data needed; measuring if they help
+2028-01-05	mobile	over-the-air-updates-react-native	ota updates react native			Shipping JavaScript updates without a store release: how it works and store rules on it
+2028-01-07	web	search-for-web-apps	site search			Adding search to a web app: database search, a search engine, or semantic search
+2028-01-10	cost-guides	fintech-app-development-cost	fintech app development cost			Cost drivers for a fintech app: compliance, KYC, payments, security testing, audits
+2028-01-12	ai	speech-to-text-in-apps	speech to text			Adding transcription to an app: on-device vs cloud, accuracy factors, languages, privacy
+2028-01-14	mobile	reduce-app-size	reduce app size			Why app size matters and ways to shrink Android and iOS builds
+2028-01-17	web	build-an-admin-panel	admin panel			Admin panels and internal tools: build or buy, roles, audit logs, what to include
+2028-01-19	ai	ai-image-generation-in-apps	ai image generation			Adding image generation to a product: use cases, model choice, safety filters, rights and storage
+2028-01-21	mobile	tablet-and-foldable-app-support	tablet app design			Adapting phone apps to tablets and foldables: layouts, input, testing
+2028-01-24	cost-guides	healthcare-app-development-cost	healthcare app development cost			Cost drivers for a health app: privacy law, records integration, video, clinical review
+2028-01-26	web	dashboard-design-for-web-apps	dashboard design			Building dashboards people use: questions first, few numbers, filters, performance
+2028-01-28	ai	multimodal-llms-explained	multimodal ai			Models that read images, audio and text together, and product features this makes possible
+2028-01-31	mobile	wearable-app-development	wearable app development			Apps for Apple Watch and Wear OS: what fits on a wrist, companion apps, limits
+2028-02-02	web	end-to-end-testing-with-playwright	playwright testing			End-to-end tests with Playwright: what to cover, stable selectors, test data, CI
+2028-02-04	cost-guides	elearning-platform-development-cost	elearning platform development cost			Cost drivers for a learning platform: courses, video, quizzes, payments, certificates
+2028-02-07	ai	ai-in-healthcare-apps	ai in healthcare			Where AI helps in healthcare software today, the rules that apply, and how to scope a first feature
+2028-02-09	mobile	mobile-app-maintenance	app maintenance			What app maintenance covers after launch: OS updates, store changes, dependencies, monitoring
+2028-02-11	web	why-use-typescript	typescript			What TypeScript adds to a JavaScript codebase and how to adopt it gradually
+2028-02-14	ai	ai-in-fintech-apps	ai in fintech			AI uses in finance products: support, document checks, fraud signals; regulation and explainability
+2028-02-16	mobile	rewrite-or-refactor-an-old-app	app rewrite			Deciding between rewriting and gradually fixing an ageing app, with signs for each
+2028-02-18	cost-guides	custom-crm-development-cost	custom crm development cost			When a custom CRM makes sense versus off-the-shelf, and what decides its cost
+2028-02-21	web	web-and-app-development-one-team-or-two	web and app development	2900	32	Building a web app and a mobile app: one team or two, shared backend, shared code
+2028-02-23	ai	ai-in-ecommerce	ai in ecommerce			Practical AI for online stores: search, product content, support, recommendations; what to try first
+2028-02-25	mobile	questions-to-ask-an-app-development-company	app development company	5400	34	Questions to ask before hiring an app development company, and what good answers sound like
+2028-02-28	cost-guides	booking-app-development-cost	booking app development cost			Cost drivers for a booking or appointment app: calendars, availability, payments, reminders
+2028-03-01	web	how-to-develop-a-web-app	develop web app	2400	23	Developing a web app step by step: scope, design, stack, build, test, launch, run
+2028-03-03	ai	data-privacy-with-llm-apis	llm data privacy			What happens to data sent to model APIs, contracts and settings to check, GDPR and India's DPDP Act
+2028-03-06	mobile	app-development-agency-vs-freelancer-vs-in-house	app development firm	4400	8	Agency, freelancers or an in-house team for building an app: trade-offs and mixed models
+2028-03-08	cost-guides	iot-app-development-cost	iot app development cost			Cost drivers for an IoT app: devices and firmware, connectivity, cloud, app, updates
+2028-03-10	web	web-app-mvp-scope	web app mvp			Scoping a web app MVP: the one workflow to prove, what to fake, what to skip
+2028-03-13	ai	ai-feature-requirements-template	ai project requirements			How to write requirements for an AI feature: the job, examples, quality bar, failure handling, data
+2028-03-15	mobile	write-an-app-requirements-document	app requirements document			How to write requirements for an app that a team can estimate from: users, flows, rules, out of scope

@@ -256,6 +256,10 @@ export default function Editor({ post }: { post: EditorPost }) {
           >
             <Button loading={uploading}>Add an image (PNG or JPEG, up to 3 MB)</Button>
           </Upload>
+          <p style={{ marginTop: 8, color: "rgba(0,0,0,0.55)" }}>
+            The first image is the post&apos;s cover: it shows above the post, on the blog page, the home page and service pages.
+            A wide picture works best (about 1600 × 900).
+          </p>
           {uploadError ? <Alert type="error" showIcon role="alert" title={uploadError} style={{ marginTop: 12 }} /> : null}
         </Form>
         <div>

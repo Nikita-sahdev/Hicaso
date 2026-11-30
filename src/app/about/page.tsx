@@ -5,8 +5,8 @@ import { services } from "@/data/services";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/about" },
-  title: "About Hicaso, a Software Studio in Chandigarh, India",
-  description: "Hicaso LLP is a software development company and product studio in Chandigarh, India, building AI, mobile and web software for clients worldwide.",
+  title: "About Hicaso, a Software Company in Chandigarh, India",
+  description: "Hicaso LLP is an IT and software development company in Chandigarh, India, building AI, mobile and web software for clients worldwide.",
 };
 
 

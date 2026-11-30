@@ -33,7 +33,7 @@ test("llms.txt has no Blog section without live posts", () => {
 });
 
 test("llms.txt lists live posts under Blog, before Company", () => {
-  const t = llmsText([{ slug: "a-post", headline: "A post", description: "D", category: "web", publishAt: new Date(), updatedAt: new Date() }]);
+  const t = llmsText([{ slug: "a-post", headline: "A post", description: "D", category: "web", publishAt: new Date(), updatedAt: new Date(), cover: null }]);
   assert.ok(t.includes(`- [A post](${SITE_URL}/blog/a-post): D`));
   assert.ok(t.indexOf("## Blog") > -1 && t.indexOf("## Blog") < t.indexOf("## Company"));
 });

@@ -1,5 +1,6 @@
 import { getPool, withTimeout } from "../db.ts";
 import { draftProblems, publishProblems, slugify, type PostFields, type Problem } from "./post.ts";
+import { coverImage, type Cover } from "./markdown.ts";
 
 export type Post = PostFields & {
   id: string;
@@ -9,7 +10,9 @@ export type Post = PostFields & {
   createdAt: Date;
   updatedAt: Date;
 };
-export type PostSummary = Pick<Post, "slug" | "headline" | "description" | "category" | "publishAt" | "updatedAt">;
+export type PostSummary = Pick<Post, "slug" | "headline" | "description" | "category" | "publishAt" | "updatedAt"> & {
+  cover: Cover | null; // the first image in the body (coverImage)
+};
 export type SaveResult = { ok: true; post: Post } | { ok: false; problems: Problem[] };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -53,7 +56,8 @@ export async function listLivePosts(): Promise<PostSummary[]> {
   const pool = getPool();
   if (!pool) return [];
   const { rows } = await pool.query(
-    `select slug, headline, description, category, publish_at, updated_at
+    // ponytail: the bodies come along only to find each cover; select the cover in SQL if the blog grows to hundreds of posts
+    `select slug, headline, description, category, body, publish_at, updated_at
        from blog_posts where ${LIVE} order by publish_at desc`,
   );
   return rows.map((r) => ({
@@ -63,6 +67,7 @@ export async function listLivePosts(): Promise<PostSummary[]> {
     category: r.category ?? "",
     publishAt: r.publish_at,
     updatedAt: r.updated_at,
+    cover: coverImage(r.body ?? ""),
   }));
 }
 
