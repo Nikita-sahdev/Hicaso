@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { renderMarkdown, outline, renderSections } from "./markdown.ts";
+import { renderMarkdown, outline, renderSections, coverImage, withoutCover } from "./markdown.ts";
 
 // " onerror=" is checked inside real tags only: escaped text may still contain the word.
 const BAD = ["<script", 'href="javascript:', 'href="//', 'src="data:', 'src="http:'];
@@ -144,4 +144,16 @@ test("renderSections cuts at h2s with outline's ids and lets no raw HTML through
   // the body joined back is renderMarkdown's output without its h2 tags
   assert.equal(parts.map((p) => p.html).join(""), renderMarkdown(src).replace(/<h2 id="[^"]*">.*?<\/h2>\n/g, ""));
   assert.deepEqual(renderSections("No headings."), [{ id: null, heading: null, html: "<p>No headings.</p>\n" }]);
+});
+
+test("coverImage: the first safe image, never one inside code; withoutCover drops only it", () => {
+  const a = "/blog-images/" + "a".repeat(32) + ".png";
+  const b = "/blog-images/" + "b".repeat(32) + ".jpg";
+  const body = "```\n![no](" + b + ")\n```\n\nIntro ![bad](javascript:alert(1)) text.\n\n- ![First](" + a + ")\n\n## Part\n\n![Second](" + b + ")";
+  const c = coverImage(body);
+  assert.deepEqual(c && { src: c.src, alt: c.alt }, { src: a, alt: "First" });
+  const rest = withoutCover(body, c);
+  assert.ok(!rest.includes(a) && rest.includes(b));
+  assert.equal(coverImage("No pictures here."), null);
+  assert.equal(withoutCover("same", null), "same");
 });

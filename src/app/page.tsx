@@ -12,6 +12,8 @@ import { services } from "@/data/services";
 import { homeFaqs } from "@/data/faqs";
 import { WHY } from "@/data/why";
 import { listLivePostsSafe } from "@/lib/blog/store";
+import { Cover } from "@/components/blog/cards";
+import blogStyles from "@/components/blog/blog.module.css";
 import { BOOKING_URL, WHATSAPP, httpsLinks, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -90,12 +92,16 @@ export default async function Home() {
         lead="How a project starts, NDAs, billing and working hours."
         aside={
           posts.length ? (
-            <div className="stack-4">
+            <div className={`stack-4 ${blogStyles.blog}`}>
               <p className="t-card">From the blog</p>
+              {/* each post with its cover as a small square beside the title; the whole row is the link */}
               <ul className="rows">
                 {posts.slice(0, 3).map((p) => (
                   <li key={p.slug}>
-                    <a className="rows__name link" href={`/blog/${p.slug}`}>{p.headline}</a>
+                    <a className={blogStyles.thumbRow} href={`/blog/${p.slug}`}>
+                      <Cover p={p} className={blogStyles.thumb} />
+                      <span className="rows__name">{p.headline}</span>
+                    </a>
                   </li>
                 ))}
               </ul>

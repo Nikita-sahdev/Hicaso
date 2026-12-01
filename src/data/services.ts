@@ -38,11 +38,11 @@ export const services: Service[] = [
   {
     slug: "generative-ai",
     name: "Generative AI",
-    seoTitle: "Generative AI Development Services — Hicaso",
+    seoTitle: "AI Development Company in India: Generative AI — Hicaso",
     group: "AI",
     tagline: "Language models built into products people already use.",
     description:
-      "We add generative AI to your product: retrieval over your own data, assistants, and the evaluation and guardrails that keep outputs useful.",
+      "AI app development from India: we add generative AI to your product, with retrieval over your own data, assistants, and the checks that keep outputs useful.",
     stack: [
       { group: "AI", items: ["OpenAI", "Claude", "Gemini", "Open-source LLMs", "LangChain", "LlamaIndex"] },
       { group: "Databases", items: ["pgvector", "Pinecone"] },
@@ -76,11 +76,11 @@ export const services: Service[] = [
   {
     slug: "mobile-app-development",
     name: "Mobile App Development",
-    seoTitle: "Mobile App Development Company — Hicaso",
+    seoTitle: "Mobile App Development Company in India — Hicaso",
     group: "Design and build",
     tagline: "Android and iOS apps, native or cross-platform.",
     description:
-      "Native Android and iOS apps, or one Flutter or React Native codebase for both, released to the stores. You see working builds in weekly demos.",
+      "Android and iOS app development from India: native apps, or one Flutter or React Native codebase for both, released to the stores, with weekly demos.",
     stack: [
       { group: "Mobile", items: ["Kotlin", "Swift", "SwiftUI", "Flutter", "Dart", "React Native"] },
       { group: "Backend", items: ["Firebase"] },
@@ -95,11 +95,11 @@ export const services: Service[] = [
   {
     slug: "web-development",
     name: "Web Development",
-    seoTitle: "Web Development Company — Hicaso",
+    seoTitle: "Web Development Company in Chandigarh, India — Hicaso",
     group: "Design and build",
     tagline: "Web apps, sites and backends, built and maintained.",
     description:
-      "Web apps, SaaS products, marketing sites, APIs and online stores, plus upgrades of older PHP apps. You see working software in weekly demos.",
+      "Website and web app development from Chandigarh, India: SaaS products, marketing sites, APIs and online stores, plus upgrades of older PHP apps.",
     stack: [
       { group: "Frontend", items: ["React", "Next.js"] },
       { group: "Backend", items: ["Node.js", "PHP", "Laravel", "CodeIgniter"] },

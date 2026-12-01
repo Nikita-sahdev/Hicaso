@@ -2,35 +2,24 @@ import type { Metadata } from "next";
 import { orgNamed } from "@/lib/schema";
 import { notFound } from "next/navigation";
 import { cache } from "react";
-import ServiceHero from "@/components/services/ServiceHero";
-import { notify } from "@/components/services/fragments";
-import { CONTACT } from "@/components/legal/LegalPage";
-import { getLivePost } from "@/lib/blog/store";
+import { getLivePost, listLivePostsSafe } from "@/lib/blog/store";
 import { withTimeout } from "@/lib/db";
-import { categoryLabel } from "@/lib/blog/post";
-import { renderSections, type PostSection } from "@/lib/blog/markdown";
+import { coverImage, renderSections, withoutCover } from "@/lib/blog/markdown";
 import { ENQUIRY_TO } from "@/lib/enquiry";
 import { services, serviceLink, POST_CATEGORY } from "@/data/services";
-import { LinkRow } from "@/components/services/TechLinks";
 import { OG, SITE_URL, breadcrumbLd, ldJson } from "@/lib/site";
+import { Cover, Meta, PostCard } from "@/components/blog/cards";
+import styles from "@/components/blog/blog.module.css";
 
-// One post on the site's document-page pattern (src/components/legal/LegalPage.tsx):
-// - the dealt centred hero: the headline, the description, and a window listing the category, the date and the post's h2s;
-// - the text, one screen or two (.g2): an opening row (an "In this post" panel with the h2 links and the meta line, beside the text before
-//   the first h2), then one row per h2, heading left (an h3 keeping the h2's id, so the section has one h2) and its text right;
-// - a closing panel with the contact details, so the page ends on a visual (R5).
-// Section ids start with "blog-" so a heading slug ("post", "text") cannot take them.
+// One post, as a plain article (owner's redesign 2026-11-28): a link back to the blog, the headline and description,
+// the text in one readable column with an "On this page" list beside it on a desktop (it stays in view), then a
+// short card for questions and up to three more guides.
 // Rendered per request: a draft or a scheduled post is a 404 until publish_at passes.
 export const dynamic = "force-dynamic";
 
 // generateMetadata and the page share one query per request.
 // timed: with Postgres down the page errors in seconds instead of hanging (src/lib/db.ts)
 const load = cache((slug: string) => withTimeout(getLivePost(slug)));
-
-const day = (d: Date | null) =>
-  d ? d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }) : "";
-// notify() builds an HTML string; post fields are the owner's text, so they are escaped first.
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
@@ -63,100 +52,91 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
     publisher: hicaso,
     mainEntityOfPage: url,
   };
-  const date = day(post.publishAt);
   // the services whose pages list this post's category (none for cost guides)
   const related = services.filter((s) => POST_CATEGORY[s.slug] === post.category).map(serviceLink);
-  const category = categoryLabel(post.category);
-  const [intro, ...parts] = renderSections(post.body);
-  const shown = parts.slice(0, 3);
-  // The text fills one screen, or two as a .g2 (the kit's two groups, one a screen) when it outgrows one;
-  // a post longer than two screens grows past them (globals.css).
-  // ponytail: sizes are guessed from characters (an image counts as 1,400, about its height in lines of
-  // text; a screen holds about 2,100); measuring needs the browser. Tune SCREEN if real posts land badly.
-  const SCREEN = 2100;
-  const weight = (html: string) => html.replace(/<[^>]+>/g, "").length + 1400 * (html.match(/<img /g)?.length ?? 0) + 150;
-  const total = 450 + weight(intro.html) + parts.reduce((n, p) => n + weight(p.html), 0);
-  const two = parts.length > 0 && total > SCREEN * 0.85;
-  // cut where the two screens hold the most even share; the second gets one row at least
-  let k = 0;
-  for (let i = 1, w1 = 450 + weight(intro.html), best = Math.abs(total - 2 * w1); i < parts.length; i++) {
-    w1 += weight(parts[i - 1].html);
-    if (Math.abs(total - 2 * w1) < best) [k, best] = [i, Math.abs(total - 2 * w1)];
-  }
-  const first = two ? parts.slice(0, k) : parts;
-  const second = two ? parts.slice(k) : [];
-  const row = (p: PostSection) => (
-    <div key={p.id} className="grid">
-      {/* each post section is an h2 under the post's h1 (search engines read the outline), set at the h3 size */}
-      <h2 id={p.id!} className="t-h3 span-5">{p.heading}</h2>
-      <div className="span-6 start-7 stack-4 post-body" dangerouslySetInnerHTML={{ __html: p.html }} />
-    </div>
-  );
+  // the cover shows above the text, so the body leaves it out
+  const cover = coverImage(post.body);
+  const [intro, ...parts] = renderSections(withoutCover(post.body, cover));
+  // more guides: the same category first, then the newest; a failed list only hides the row
+  const others = (await listLivePostsSafe()).filter((p) => p.slug !== post.slug);
+  const more = [...others.filter((p) => p.category === post.category), ...others.filter((p) => p.category !== post.category)].slice(0, 3);
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(ld)} />
       <script type="application/ld+json" dangerouslySetInnerHTML={ldJson(breadcrumbLd([["Home", "/"], ["Blog", "/blog"], [post.headline, `/blog/${post.slug}`]]))} />
-      <ServiceHero
-        id="blog-hero"
-        h1={post.headline}
-        lead={post.description}
-        meta={`${date}, Hicaso, ${category}`}
-        secondary={{ label: "See all posts", href: "/blog" }}
-        fragment={notify([
-          { ico: "tick", title: esc(category), time: "", body: esc(`${date}, Hicaso`) },
-          ...shown.map((p) => ({ ico: "tick", title: esc(p.heading ?? ""), time: "", body: "In this post" })),
-        ])}
-        label={[`${category}, ${date}, Hicaso`, ...shown.map((p) => `In this post: ${p.heading}`)].join("; ")}
-        piece="ly-piece--list"
-      />
 
-      <section className={`section${two ? " g2" : ""}`} id="blog-text" aria-labelledby="blog-text-h">
+      <article className={`section ${styles.blog}`} aria-labelledby="post-h">
         <div className="wrap">
-          <div className={two ? "group stack-5" : "stack-5"}>
-            <div className="grid">
-              <div className="span-5 stack-4">
-                <h2 id="blog-text-h">In this blog post</h2>
-                <nav className="ui ui-panel post-toc" aria-label="In this post">
-                  {parts.length ? (
-                    <ul>
-                      {parts.map((p) => (
-                        <li key={p.id}>
-                          <a href={`#${p.id}`}>{p.heading}</a>
-                        </li>
-                      ))}
-                    </ul>
-                  ) : null}
-                  <p className="ui-meta post-toc__meta">
-                    <time dateTime={post.publishAt?.toISOString()}>{date}</time>, Hicaso, {category}
-                  </p>
+          <a className={styles.back} href="/blog">All guides</a>
+          <header className={styles.head}>
+            <Meta p={post} />
+            <h1 id="post-h">{post.headline}</h1>
+            {post.description && <p className="t-lead muted">{post.description}</p>}
+          </header>
+          {cover && <Cover p={{ cover, category: post.category }} eager className={styles.postCover} />}
+
+          <div className={styles.layout}>
+            {/* each post section is an h2 under the post's h1, with the id outline() gave it */}
+            <div className={`post-body ${styles.body}`}>
+              {intro.html.trim() && <div dangerouslySetInnerHTML={{ __html: intro.html }} />}
+              {parts.map((p) => (
+                <section key={p.id} aria-labelledby={p.id!}>
+                  <h2 id={p.id!}>{p.heading}</h2>
+                  <div dangerouslySetInnerHTML={{ __html: p.html }} />
+                </section>
+              ))}
+            </div>
+            {parts.length > 1 && (
+              <aside className={styles.toc}>
+                <nav aria-labelledby="toc-h">
+                  <p id="toc-h" className={styles.tocLabel}>On this page</p>
+                  <ul>
+                    {parts.map((p) => (
+                      <li key={p.id}>
+                        <a href={`#${p.id}`}>{p.heading}</a>
+                      </li>
+                    ))}
+                  </ul>
                 </nav>
-              </div>
-              {intro.html.trim() ? (
-                <div className="span-6 start-7 stack-4 post-body" dangerouslySetInnerHTML={{ __html: intro.html }} />
-              ) : null}
-            </div>
-            {first.map(row)}
+              </aside>
+            )}
           </div>
-          {two ? <div className="group stack-5">{second.map(row)}</div> : null}
         </div>
-      </section>
+      </article>
 
-      <section className="section ground-surface" id="blog-close" aria-labelledby="blog-close-h">
+      <section className={`section ${styles.blog} ${styles.after}`} aria-labelledby="ask-h">
         <div className="wrap">
-          <div className="grid fill">
-            <div className="span-5 stack-5">
-              <h2 id="blog-close-h">Questions about this post</h2>
-              <p className="t-lead">Write to us about it, or about the software you want built.</p>
-              <a className="link" href={`mailto:${ENQUIRY_TO}`}>Email {ENQUIRY_TO}</a>
-              {related.length ? (
-                <ul className="rows">
-                  <LinkRow label="Related services" links={related} />
-                </ul>
-              ) : null}
+          <div className={`card ${styles.ask}`}>
+            <h2 id="ask-h">Questions about this guide?</h2>
+            <p>Write to us about it, or about the software you want built.</p>
+            <div className="btn-row">
+              <a className="btn btn--primary" href="/contact">Start a project</a>
+              <a className="btn btn--secondary" href={`mailto:${ENQUIRY_TO}`}>Email {ENQUIRY_TO}</a>
             </div>
-            <div className="panel frame--fill span-6 start-7" dangerouslySetInnerHTML={{ __html: CONTACT }} />
+            {related.length > 0 && (
+              <p className={styles.related}>
+                Related services:{" "}
+                {related.map((l, i) => (
+                  <span key={l.href}>
+                    {i > 0 && ", "}
+                    <a href={l.href}>{l.name}</a>
+                  </span>
+                ))}
+              </p>
+            )}
           </div>
+
+          {more.length > 0 && (
+            <>
+              <h2 className={styles.sub}>More guides</h2>
+              <ul className={styles.grid}>
+                {more.map((p) => (
+                  <PostCard key={p.slug} p={p} />
+                ))}
+              </ul>
+            </>
+          )}
         </div>
       </section>
     </>

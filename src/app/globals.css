@@ -355,13 +355,8 @@ main:focus { outline: none; }
 .post-body ol { list-style: decimal; }
 .post-body a { text-decoration: underline; text-underline-offset: 0.15em; }
 .post-body img { border-radius: var(--r-md); }
-/* the post's "In this post" panel: each link a full tap target tall */
-.post-toc ul { padding: var(--s-2) var(--s-4); }
-.post-toc a { display: flex; align-items: center; min-height: 44px; }
 /* a second label in a menu column (Industries under the AI services) starts its own group */
 .menu-col > .t-label:not(:first-child) { margin-top: var(--s-5); }
-.post-toc__meta { padding: 0 var(--s-4) var(--s-4); }
-.post-toc__meta:first-child { padding-top: var(--s-4); }
 /* from 1280, every section but the hero (and the closing footer) is at least its screens and grows past them when its
    content needs more, as the kit already lets every section do below 1280. The kit sizes a screen's content for
    1440x900; on a shorter laptop (1440x727) a fixed height laid the last rows over the next section. Owner content

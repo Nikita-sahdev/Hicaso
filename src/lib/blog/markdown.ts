@@ -96,3 +96,24 @@ export function renderSections(src: string): PostSection[] {
     ...rest.map((part, i) => ({ id: heads[i].id, heading: heads[i].text, html: part })),
   ];
 }
+
+// A post's cover is its first image (outside code), when its address passes safeSrc: the blog's cards, the home page and
+// service pages show it, and the post page shows it above the text. raw is the markdown that made it, so the post page
+// can leave it out of the body (withoutCover) instead of showing it twice.
+export type Cover = { src: string; alt: string; raw: string };
+export function coverImage(src: string): Cover | null {
+  let found: Cover | null = null;
+  const walk = (tokens: Token[]) => {
+    for (const t of tokens) {
+      if (found) return;
+      if (t.type === "image") {
+        const s = safeSrc(t.href);
+        if (s !== null) found = { src: s, alt: t.text, raw: t.raw };
+      } else if ("tokens" in t && t.tokens) walk(t.tokens);
+      else if (t.type === "list") walk(t.items);
+    }
+  };
+  walk(new Marked({ gfm: true, async: false }).lexer(src));
+  return found;
+}
+export const withoutCover = (src: string, cover: Cover | null): string => (cover ? src.replace(cover.raw, "") : src);

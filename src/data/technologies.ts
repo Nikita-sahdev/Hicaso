@@ -28,7 +28,7 @@ export const technologies: Technology[] = [
     name: "Flutter",
     service: "mobile-app-development",
     h1: "Flutter app development for Android and iOS",
-    seoTitle: "Flutter App Development Company — Hicaso",
+    seoTitle: "Flutter App Development Company in India — Hicaso",
     lead: "Our team in India builds Flutter apps for Android and iOS from one Dart codebase and handles the store release. You see working builds in weekly demos.",
     usesTitle: "What we build with Flutter",
     uses: [
@@ -47,7 +47,7 @@ export const technologies: Technology[] = [
     name: "React Native",
     service: "mobile-app-development",
     h1: "React Native mobile app development",
-    seoTitle: "React Native App Development Company — Hicaso",
+    seoTitle: "React Native App Development Company in India — Hicaso",
     lead: "Our team in India builds React Native apps for Android and iOS from one codebase and handles the store release. You see working builds in weekly demos.",
     usesTitle: "What we build with React Native",
     uses: [

@@ -49,8 +49,8 @@ const ROOT_TOKENS = `
 }
 `;
 
-// Hero entrance guard from the kit's starter.html, verbatim.
-const M_ENTER = "document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)";
+// No hero entrance guard (the kit's M_ENTER, removed 2026-11-28): the hero's words show on the first paint instead of
+// waiting for motion.js and the fonts, so motion.js finds no m-enter and leaves every hero as written.
 // Moments guard from the kit's starter.html / in-page-service.html, verbatim.
 const MO_JS = "document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)";
 // The hero's audit (HeroAudit.tsx) holds the findings' statuses hidden until it takes them over: set before the first
@@ -105,7 +105,6 @@ export default async function RootLayout({
         <link rel="stylesheet" href="/kit.css" />
         {/* keep after the links: layout.css resets --ly-scale */}
         <style dangerouslySetInnerHTML={{ __html: ROOT_TOKENS }} />
-        <script dangerouslySetInnerHTML={{ __html: M_ENTER }} />
         <script dangerouslySetInnerHTML={{ __html: MO_JS }} />
         <script dangerouslySetInnerHTML={{ __html: M_AUDIT }} />
         {MOMENT_PRELOADS.map((href) => (

@@ -31,6 +31,9 @@ section h1.h1 {
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
+  /* the gradient is painted only inside the box: room below the last line for descenders (g, p), taken back from the gap */
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
 }
 @media (min-width: 1024px) {
   .accent {

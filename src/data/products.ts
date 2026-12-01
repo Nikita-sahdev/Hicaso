@@ -34,7 +34,7 @@ export const products: Product[] = [
   {
     slug: "appkavo",
     name: "AppKavo",
-    seoTitle: "AppKavo — Mobile App Security Audit Before Release",
+    seoTitle: "AppKavo — Mobile App Security Testing Before Release",
     tagline: "Know your mobile app is secure and store-ready before you ship.",
     audience: "For indie developers and mobile teams",
     description:
@@ -58,7 +58,7 @@ export const products: Product[] = [
       },
     ],
     page: {
-      h1: "Mobile app security audits for developers",
+      h1: "Mobile app security testing for developers",
       lead:
         "AppKavo audits an APK, AAB or IPA and returns a 0–100 security score with ranked findings. It also predicts App Store and Google Play rejections.",
       card: {
@@ -104,7 +104,7 @@ export const products: Product[] = [
   {
     slug: "billminute",
     name: "BillMinute",
-    seoTitle: "BillMinute — Invoicing in Your Client's Currency",
+    seoTitle: "BillMinute — Invoice Software for Freelancers, Any Currency",
     tagline: "Send a professional invoice in a minute, in any currency.",
     audience: "For freelancers and small businesses with clients anywhere",
     description:
