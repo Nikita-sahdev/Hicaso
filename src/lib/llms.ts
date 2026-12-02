@@ -6,6 +6,8 @@ import { services } from "../data/services.ts";
 import { products } from "../data/products.ts";
 import { technologies } from "../data/technologies.ts";
 import { industries } from "../data/industries.ts";
+import { hireRoles } from "../data/hire.ts";
+import { visibleCases } from "../data/proof.ts";
 import type { PostSummary } from "./blog/store.ts";
 
 export function llmsText(posts: PostSummary[] = []): string {
@@ -26,6 +28,14 @@ export function llmsText(posts: PostSummary[] = []): string {
     "## Industries",
     "",
     ...industries.map((i) => link(i.h1, `/industries/${i.slug}`, i.needs.map((n) => n.title).join("; "))),
+    "",
+    "## Hire developers",
+    "",
+    ...hireRoles.map((r) => link(`Hire ${r.role}`, `/hire/${r.slug}`, r.does.map((d) => d.title).join("; "))),
+    "",
+    "## Case studies",
+    "",
+    ...visibleCases("production").map((c) => link(`${c.client}: ${c.title}`, `/case-studies/${c.slug}`, c.summary)),
     "",
     "## Products",
     "",

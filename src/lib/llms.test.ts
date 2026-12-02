@@ -28,6 +28,12 @@ test("llms.txt links every technology page", async () => {
   for (const x of technologies) assert.ok(t.includes(`${SITE_URL}/technologies/${x.slug}`), x.slug);
 });
 
+test("llms.txt links every hire page", async () => {
+  const { hireRoles } = await import("../data/hire.ts");
+  const t = llmsText();
+  for (const r of hireRoles) assert.ok(t.includes(`${SITE_URL}/hire/${r.slug}`), r.slug);
+});
+
 test("llms.txt has no Blog section without live posts", () => {
   assert.ok(!llmsText().includes("## Blog"));
 });

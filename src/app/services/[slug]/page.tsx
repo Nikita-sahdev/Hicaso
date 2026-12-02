@@ -13,6 +13,8 @@ import { siteFaqs } from "@/data/faqs";
 import { technologies } from "@/data/technologies";
 import { industries } from "@/data/industries";
 import { LinkRow } from "@/components/services/TechLinks";
+import { caseLinks } from "@/data/proof";
+import { hireRoles, hireLink } from "@/data/hire";
 import LatestPosts from "@/components/common/LatestPosts";
 import { listLivePostsSafe } from "@/lib/blog/store";
 import { BOOKING_URL, httpsLinks } from "@/lib/site";
@@ -81,6 +83,9 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           />
           <LinkRow label="Related services" links={services.filter((s) => s.group === service.group && s.slug !== service.slug).map(serviceLink)} />
           <LinkRow label="Industries" links={industries.filter((i) => i.services.includes(service.slug)).map((i) => ({ href: `/industries/${i.slug}`, name: i.name }))} />
+          <LinkRow label="Case studies" links={caseLinks((c) => c.service === service.slug)} />
+          {/* the dedicated-team page lists every role; a build service lists its own */}
+          <LinkRow label="Hire developers" links={hireRoles.filter((r) => service.slug === "dedicated-team" || r.service === service.slug).map(hireLink)} />
         </ul>
       </StackIcons>
     </>

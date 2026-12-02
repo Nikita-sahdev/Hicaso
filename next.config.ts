@@ -64,6 +64,8 @@ const nextConfig: NextConfig = {
       // don't cache it and a real hub page can replace it later.
       { source: "/technologies", destination: "/services", permanent: false },
       { source: "/industries", destination: "/services", permanent: false },
+      // /hire/* pages hang off the dedicated-team service
+      { source: "/hire", destination: "/services/dedicated-team", permanent: false },
     ];
   },
   async headers() {

@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import ServiceHero from "@/components/services/ServiceHero";
 import StackIcons from "@/components/services/StackIcons";
 import { LinkRow } from "@/components/services/TechLinks";
+import { caseLinks } from "@/data/proof";
+import { hireRoles, hireLink } from "@/data/hire";
 import { content } from "@/components/services/content";
 import HowWeWork from "@/components/common/HowWeWork";
 import FAQ from "@/components/common/FAQ";
@@ -72,6 +74,8 @@ export default async function TechnologyPage({ params }: PageProps<"/technologie
             label="Related technologies"
             links={technologies.filter((x) => x.service === t.service && x.slug !== t.slug).map((x) => ({ href: `/technologies/${x.slug}`, name: x.name }))}
           />
+          <LinkRow label={`Built with ${t.name}`} links={caseLinks((c) => c.stack.includes(t.name))} />
+          <LinkRow label="Hire developers" links={hireRoles.filter((r) => r.tech.includes(t.slug)).map(hireLink)} />
         </ul>
       </StackIcons>
     </>

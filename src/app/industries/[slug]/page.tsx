@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ServiceHero from "@/components/services/ServiceHero";
 import StackIcons from "@/components/services/StackIcons";
 import { LinkRow } from "@/components/services/TechLinks";
+import { caseLinks } from "@/data/proof";
 import { content } from "@/components/services/content";
 import HowWeWork from "@/components/common/HowWeWork";
 import FAQ from "@/components/common/FAQ";
@@ -68,6 +69,7 @@ export default async function IndustryPage({ params }: PageProps<"/industries/[s
               <p>{n.body}</p>
             </li>
           ))}
+          <LinkRow label="Case study" links={caseLinks((c) => c.industry === i.name)} />
           <LinkRow label={`Services for ${i.name.toLowerCase()}`} links={i.services.map((s) => serviceLink(getService(s)!))} />
           <LinkRow
             label="Other industries"

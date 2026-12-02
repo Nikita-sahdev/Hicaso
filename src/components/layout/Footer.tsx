@@ -1,5 +1,4 @@
 import React from "react";
-import { proof, showProof } from "@/data/proof";
 import ConsentLink from "@/components/analytics/ConsentLink";
 import { ANALYTICS } from "@/lib/analytics";
 import Logo from "../ui/Logo";
@@ -20,7 +19,7 @@ const FOOTER_SERVICES = ["generative-ai", "agentic-ai", "mobile-app-development"
 const cols = (blog: boolean) => [
   { title: "Services", links: [{ label: "All services", href: "/services" }, ...FOOTER_SERVICES.map((slug) => services.find((s) => s.slug === slug)!).map((s) => ({ label: s.name, href: `/services/${s.slug}` }))] },
   { title: "Products", links: [{ label: "All products", href: "/products" }, ...products.map((p) => ({ label: p.name, href: `/products/${p.slug}` }))] },
-  { title: "Company", links: [{ label: "Home", href: "/" }, ...(showProof(proof.demo) ? [{ label: "Case studies", href: "/case-studies" }] : []), { label: "About", href: "/about" }, { label: "Careers", href: "/careers" }, ...(blog ? [{ label: "Blog", href: "/blog" }] : []), { label: "Contact", href: "/contact" }] },
+  { title: "Company", links: [{ label: "Home", href: "/" }, { label: "Case studies", href: "/case-studies" }, { label: "About", href: "/about" }, { label: "Careers", href: "/careers" }, ...(blog ? [{ label: "Blog", href: "/blog" }] : []), { label: "Contact", href: "/contact" }] },
   { title: "Legal", links: [{ label: "Privacy", href: "/privacy" }, { label: "Terms", href: "/terms" }, { label: ENQUIRY_TO, href: `mailto:${ENQUIRY_TO}` }, { label: PHONE.display, href: `tel:${PHONE.tel}` }] },
 ];
 
