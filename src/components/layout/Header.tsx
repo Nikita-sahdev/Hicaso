@@ -5,7 +5,6 @@ import { products } from "@/data/products";
 import { SERVICE_GROUPS, services } from "@/data/services";
 import { technologies } from "@/data/technologies";
 import { industries } from "@/data/industries";
-import { proof, showProof } from "@/data/proof";
 import { BOOKING_URL, httpsLinks } from "@/lib/site";
 
 // Kit nav-mega markup in a floating card (owner's reference, 2026-11-24): a label over each column, each link a name
@@ -108,7 +107,7 @@ export const Header: React.FC<{ blog?: boolean }> = ({ blog = false }) => (
             </div>
           </div>
         </div>
-        {showProof(proof.demo) ? <div className="nav__item"><a className="nav__link" href="/case-studies">Case studies</a></div> : null}
+        <div className="nav__item"><a className="nav__link" href="/case-studies">Case studies</a></div>
         <div className="nav__item"><a className="nav__link" href="/about">About</a></div>
         <div className="nav__item"><a className="nav__link" href="/careers">Careers</a></div>
         {blog ? <div className="nav__item"><a className="nav__link" href="/blog">Blog</a></div> : null}

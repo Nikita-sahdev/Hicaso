@@ -19,6 +19,9 @@ export const dynamic = "force-dynamic";
 
 // generateMetadata and the page share one query per request.
 // timed: with Postgres down the page errors in seconds instead of hanging (src/lib/db.ts)
+// Google: brand titles concisely at the end; a title that would pass 60 characters stays as written.
+const brandTitle = (t: string) => (/hicaso/i.test(t) || t.length > 51 ? t : `${t} — Hicaso`);
+
 const load = cache((slug: string) => withTimeout(getLivePost(slug)));
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
@@ -26,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
   const post = await load(slug);
   if (!post) return {};
   return {
-    title: post.seoTitle || post.headline,
+    title: brandTitle(post.seoTitle || post.headline),
     description: post.description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: { type: "article", ...OG },

@@ -10,6 +10,7 @@ import { RISE } from "@/components/services/content";
 import { products, getProduct } from "@/data/products";
 import { getService, serviceLink } from "@/data/services";
 import { LinkRow } from "@/components/services/TechLinks";
+import { caseLinks } from "@/data/proof";
 
 // the client services each product shows we can do: AppKavo checks mobile apps before release; BillMinute is a SaaS
 // we run ourselves
@@ -96,6 +97,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
               <ProductDemo slug={product.slug} />
               <ul className="rows">
                 <LinkRow label="Related services" links={(RELATED[product.slug] ?? []).map((s) => serviceLink(getService(s)!))} />
+                <LinkRow label="How we built it" links={caseLinks((c) => !!c.own && c.client === product.name)} />
               </ul>
             </div>
             <div className="panel frame--fill span-6 start-7" role="img" aria-label={frame.openLabel}>

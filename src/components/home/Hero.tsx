@@ -120,6 +120,7 @@ export default function Hero() {
             <figure className={`${styles.screen} ${styles.side}`} data-deal="side">
               <img
                 src="/images/products/billminute.png"
+                srcSet="/images/products/billminute.webp"
                 alt="BillMinute's invoice editor: a USD invoice to a US client, with the tax invoice preview beside it"
                 width={1080}
                 height={810}
@@ -187,6 +188,7 @@ export default function Hero() {
             <figure className={`${styles.screen} ${styles.side}`} data-deal="side">
               <img
                 src="/images/products/appkavo.jpg"
+                srcSet="/images/products/appkavo.webp"
                 alt="AppKavo's home page: find your app's security holes before attackers do"
                 width={1080}
                 height={810}

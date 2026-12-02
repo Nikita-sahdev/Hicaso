@@ -161,6 +161,7 @@ export const technologies: Technology[] = [
   {
     slug: "openai",
     name: "OpenAI",
+    seoTitle: "ChatGPT and OpenAI Integration Services — Hicaso",
     service: "generative-ai",
     h1: "OpenAI and ChatGPT integration",
     lead: "Our team in India builds OpenAI's GPT models into your product or internal tools: assistants that answer from your data, AI agents and automation steps.",

@@ -1,7 +1,8 @@
 import { ownCode } from "./services.ts";
 
 // One page per industry (programmatic SEO, 2026-11-20). The owner has given no industry clients, so a page says
-// what software in that industry has to get right and which services build it; it never implies past clients.
+// what software in that industry has to get right and which services build it; the copy never implies past clients.
+// A real case study (src/data/proof.ts, same industry name) is linked by the page itself, not claimed in this copy.
 // Every "we" line restates a service in services.ts. `services` are slugs: the first lends the page its hero
 // fragment and tools diagram (src/components/services/content.ts).
 export type Industry = {
@@ -97,6 +98,28 @@ export const industries: Industry[] = [
       ownCode,
     ],
   },
+  // education: "education app development company" 260/mo US, 480/mo India, difficulty 5-6 (Serpstat via treg, 2026-12-02)
+  {
+    slug: "education",
+    name: "Education",
+    seoTitle: "Education App Development Company in India — Hicaso",
+    h1: "Education app development",
+    lead: "Our team in India builds exam prep apps, learning platforms and AI study tools for edtech startups, schools and course creators, on Android, iOS and the web.",
+    needsTitle: "What education software has to get right",
+    needs: [
+      { title: "Practice that works like the exam", body: "Timed tests by subject and topic, an explanation under every answer, and a question bank your team edits in an admin panel without a developer." },
+      { title: "Progress learners can see", body: "Score, accuracy and speed for every test, and progress over time, so learners know what to study next." },
+      { title: "Subscriptions in the app", body: "Monthly and yearly plans sold through the App Store and Google Play, or by card on the web, with free content before the paywall." },
+      { title: "AI help from your own material", body: "An AI chatbot that answers from your course content, shows its sources and stays inside the topics you allow." },
+    ],
+    services: ["mobile-app-development", "saas-development", "web-development", "ai-chatbot-development"],
+    faqs: [
+      { q: "Can one app run on Android phones, iPhones and iPads?", a: "Yes. We build with Flutter or React Native, so one codebase runs on all three, with a web admin panel for your content team." },
+      { q: "Can learners study without a connection?", a: "Yes, if you need it: questions and answers are stored on the device and progress syncs when the connection returns." },
+      ownCode,
+    ],
+  },
 ];
+
 
 export const getIndustry = (slug: string): Industry | undefined => industries.find((i) => i.slug === slug);

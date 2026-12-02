@@ -120,6 +120,15 @@ main:focus { outline: none; }
 .case-built { padding-left: 1.2em; margin: 0; }
 .case-card h2 a::after { content: ""; position: absolute; inset: 0; }
 .case-card { position: relative; }
+.case-links { display: flex; flex-wrap: wrap; gap: var(--s-4); }
+/* phone screenshots: a row of five from 1024px, a swipeable strip below */
+.case-screens { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(180px, 1fr);
+  gap: var(--s-4); overflow-x: auto; scroll-snap-type: x mandatory; }
+.case-screens li { scroll-snap-align: start; }
+/* web screenshots (wider than tall): two to a row from 900px, one below, no strip */
+.case-screens--wide { grid-auto-flow: row; grid-auto-columns: auto; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); overflow: visible; }
+.case-screens--wide img { border-radius: 12px; }
+.case-screens img { display: block; width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--line); }
 
 /* ---- impeccable polish, whole site (2026-11-19) ---- */
 /* headings never hyphenate mid-word ("condi-tions"); the kit sets hyphens: auto */
@@ -307,7 +316,8 @@ main:focus { outline: none; }
   #steps .rows > li:not(:first-child) { padding-top: var(--s-8); }
 }
 @media (min-width: 1024px) {
-  #steps > .wrap > .grid, #faq.ground-base > .wrap > .grid { flex: 1 1 0; min-height: 0; }
+  /* grows past the screen when the rows need more (AppKavo's seven questions ran under the next section at 1 1 0) */
+  #steps > .wrap > .grid, #faq.ground-base > .wrap > .grid { flex: 1 0 auto; min-height: auto; }
   #steps .rows, #faq.ground-base .faq { align-self: stretch; display: grid; grid-auto-rows: minmax(min-content, 1fr); }
   #steps .rows > li, #faq.ground-base .faq > .faq__item { align-content: center; }
 }
@@ -370,6 +380,9 @@ main:focus { outline: none; }
      extra rows spilled into the footer (an industry page's closing rows); it grows with its content too. .g2 keeps its rows */
   main > :is(section, .section):not(.hero, .section--hero, .g2, [data-moment="pinned-chapters"]) > .wrap > .fill { flex: 1 0 auto; min-height: auto; }
 }
+/* below 1280 the tools section (#stack) has the same fault: its text column carries each page's rows and link rows
+   (technologies, case studies, hire pages), which outgrew the screen and ran into the footer. It grows with them too. */
+@media (max-width: 1279px) { #stack > .wrap > .fill { flex: 1 0 auto; min-height: auto; } }
 
 /* The hero's audit (HeroAudit.tsx, GSAP): the findings' statuses wait hidden under html.m-audit until the audit
    takes them over (as "Checking"), and the band that marks the finding under check steps down the rows. */

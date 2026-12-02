@@ -4,8 +4,8 @@ import { industries, getIndustry } from "./industries.ts";
 import { getService } from "./services.ts";
 import { INVENTED_PROOF } from "./copyRules.ts";
 
-test("industries are the four, each with real services and copy that fits search results", () => {
-  assert.deepEqual(industries.map((i) => i.slug), ["healthcare", "fintech", "logistics", "retail"]);
+test("industries are the five, each with real services and copy that fits search results", () => {
+  assert.deepEqual(industries.map((i) => i.slug), ["healthcare", "fintech", "logistics", "retail", "education"]);
   assert.equal(getIndustry("retail")?.name, "Retail");
   assert.equal(getIndustry("nope"), undefined);
   for (const i of industries) {
